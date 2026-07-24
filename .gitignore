@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+*.log
+dist/
+logs/
+**/assets/photos/**
+!**/assets/photos/.gitkeep
+**/private/
+**/secrets/
+.env
+.env.*
