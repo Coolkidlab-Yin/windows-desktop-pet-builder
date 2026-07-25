@@ -1,4 +1,4 @@
 interface:
   display_name: "Windows 桌面小精靈製作器"
-  short_description: "用寵物照片打造可互動的 Windows 桌面小精靈"
-  default_prompt: "Use $windows-desktop-pet-builder to build a Windows desktop pet from my photo folder."
+  short_description: "用寵物照片打造含獨立音樂點頭的 Windows 桌面小精靈"
+  default_prompt: "Use $windows-desktop-pet-builder to build a Windows desktop pet with mouse gaze and an independent drum-reactive nod mode."

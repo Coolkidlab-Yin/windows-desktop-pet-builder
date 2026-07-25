@@ -1,6 +1,6 @@
 # Windows 桌面小精靈製作器
 
-用自己的寵物照片，讓 AI Agent 一步一步製作可拖曳、會看滑鼠、會跑跳、會撿球的 Windows 桌面小精靈。
+用自己的寵物照片，讓 AI Agent 一步一步製作可拖曳、會看滑鼠、會跑動、會撿球，也能在獨立模式跟著鼓點點頭的 Windows 桌面小精靈。
 
 這個 repository 提供：
 
@@ -8,6 +8,7 @@
 - 可直接貼給 Codex、Claude Code 或其他程式型 AI Agent 的主提示詞
 - 可安裝的 `windows-desktop-pet-builder` Skill
 - Windows 環境檢查與專案初始化腳本
+- 五幀全身點頭圖切割、去背與對齊腳本
 - 素材、物理動畫與驗收規格
 
 不包含任何私人寵物照片，也不要求關閉 Windows 安全功能。
@@ -30,7 +31,8 @@ cd windows-desktop-pet-builder
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File `
   ".\skill\windows-desktop-pet-builder\scripts\check-prerequisites.ps1" `
-  -PhotoFolder "D:\你的寵物照片"
+  -PhotoFolder "D:\你的寵物照片" `
+  -RequireLoopbackAudio
 ```
 
 ### 3. 選擇使用方式
@@ -47,7 +49,7 @@ Copy-Item ".\skill\windows-desktop-pet-builder" $destination -Recurse
 安裝後可對 Codex 說：
 
 ```text
-使用 $windows-desktop-pet-builder，參考 D:\我的寵物照片，製作半寫實 2.5D Windows 桌面小精靈。
+使用 $windows-desktop-pet-builder，參考 D:\我的寵物照片，製作半寫實 2.5D Windows 桌面小精靈，並加入只偵測鼓點的獨立全身點頭模式。
 ```
 
 ## 隱私與安全

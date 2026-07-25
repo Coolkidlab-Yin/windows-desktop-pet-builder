@@ -22,8 +22,10 @@
 
 - Drag
 - Mouse gaze
+- Independent drum-reactive full-body nod mode
+- Context-menu or tray toggle for music mode
 - Single-click reactions
-- Double-click jump
+- Optional user-selected double-click reaction
 - Autonomous activity
 - Fetch-ball sequence
 - Custom scale
@@ -34,6 +36,7 @@
 - [ ] Front-and-side identity sheet approved
 - [ ] Transparent sprite set approved
 - [ ] Left/right gaze approved
+- [ ] Music mode cursor isolation and five-frame nod approved
 - [ ] Gait direction approved
 - [ ] Fetch sequence approved
 

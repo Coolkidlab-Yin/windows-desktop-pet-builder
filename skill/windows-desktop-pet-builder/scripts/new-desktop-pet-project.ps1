@@ -23,6 +23,7 @@ else {
 $directories = @(
     'assets\photos',
     'assets\sprites',
+    'assets\sprites\music-nod',
     'src',
     'tests',
     'docs',
@@ -46,6 +47,10 @@ $configuration = [ordered]@{
     }
     sourcePhotos = 'assets/photos'
     generatedSprites = 'assets/sprites'
+    musicNod = [ordered]@{
+        independentMode = $true
+        kickBandHz = @(38, 190)
+    }
     createdUtc = [DateTime]::UtcNow.ToString('o')
 }
 

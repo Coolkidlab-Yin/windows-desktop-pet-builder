@@ -41,6 +41,22 @@ Record:
 - Ball child window created and closed.
 - Main process still responsive after the normal launch.
 
+### Music-mode test
+
+Use a deterministic drum test and a non-kick control tone.
+
+- Enable independent music-nod mode and wait on the full-body rest frame.
+- Confirm the mode was enabled through the context-menu or tray toggle.
+- Confirm autonomous and fetch actions cannot start while music mode owns the visual state.
+- Move the cursor to the far left and far right; head angle and eye position must remain unchanged.
+- Play the drum test and record the desktop at 60 FPS.
+- Verify frame order: up, down-1, down-2, down-3, rebound.
+- Reject any runtime head/body overlap, blurred neck band, white eye residue, foot-baseline jump, or whole-body scale pop.
+- Run `--music-test` and record detected hits, missed labeled kicks, false triggers, and median/p95 response latency.
+- Target at least 80% labeled-kick recall, no more than one false nod per 30 seconds of sustained non-kick control, and p95 visual response below 120 ms.
+- Confirm loopback failure or output-device change never falls back to the microphone and never freezes the pet.
+- Disable music mode and confirm cursor-driven head and eye tracking returns.
+
 ## Visual acceptance
 
 - The face matches the approved identity sheet.
@@ -52,6 +68,8 @@ Record:
 - The ball follows a parabola, bounces with decay, and remains at the mouth during return.
 - The pet stays within the virtual desktop bounds.
 - Scale changes do not clip the head or feet.
+- Music nod frames use one stable body scale and foot baseline.
+- Switching into music mode never starts from a cursor-tilted head.
 
 ## Interaction acceptance
 
