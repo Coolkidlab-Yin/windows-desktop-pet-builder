@@ -1,5 +1,7 @@
 ﻿param(
-    [string] $PhotoFolder
+    [string] $PhotoFolder,
+
+    [switch] $RequireLoopbackAudio
 )
 
 $ErrorActionPreference = 'Stop'
@@ -10,6 +12,11 @@ if ($env:OS -ne 'Windows_NT') {
 
 $frameworkDirectory = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
 $wpfDirectory = Join-Path $frameworkDirectory 'WPF'
+$audioService = Get-Service -Name 'Audiosrv' -ErrorAction SilentlyContinue
+$audioDevices = @(
+    Get-CimInstance -ClassName 'Win32_SoundDevice' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Status -eq 'OK' }
+)
 $checks = @(
     [pscustomobject]@{
         Name = 'Windows PowerShell'
@@ -28,6 +35,25 @@ $checks = @(
         Required = $true
         Found = Test-Path -LiteralPath (Join-Path $wpfDirectory 'PresentationFramework.dll')
         Detail = Join-Path $wpfDirectory 'PresentationFramework.dll'
+    },
+    [pscustomobject]@{
+        Name = 'System.Drawing'
+        Required = $true
+        Found = Test-Path -LiteralPath (Join-Path $frameworkDirectory 'System.Drawing.dll')
+        Detail = Join-Path $frameworkDirectory 'System.Drawing.dll'
+    },
+    [pscustomobject]@{
+        Name = 'Loopback audio'
+        Required = [bool]$RequireLoopbackAudio
+        Found = (
+            $null -ne $audioService -and
+            $audioService.Status -eq 'Running' -and
+            $audioDevices.Count -gt 0
+        )
+        Detail = (
+            "Windows Audio=$($audioService.Status); " +
+            "$($audioDevices.Count) active sound device(s)"
+        )
     },
     [pscustomobject]@{
         Name = 'Git'
