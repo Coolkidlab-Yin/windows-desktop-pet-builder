@@ -63,11 +63,19 @@ Read [asset-spec.md](references/asset-spec.md).
 
 Inventory the photo angles and extract identity constraints: face shape, eye spacing, nose, ears, coat pattern, body proportions, tail, and paws.
 
-Generate a front-and-side identity sheet first. Request visual approval before producing the full pose set. If no image-generation tool is available, produce exact generation prompts and pause only the asset-generation stage.
+Generate a front-and-side identity sheet first. Request visual approval before producing the full pose set.
+
+**This skill needs no image API and no API key.** The default path is to write
+the prompts and have the user run them in ChatGPT's browser image generation,
+then bring the images back. Ask for several angles of the same pose *inside one
+image* rather than one request per pose — independent generations drift on
+muzzle length, eye spacing, and markings, which is exactly what makes a pet
+look blurry and stitched together. asset-spec.md carries the prompt templates
+and the reject criteria; use them verbatim rather than improvising prompts.
 
 ### 4. Produce animation-ready sprites
 
-Create transparent, consistently anchored PNGs. Prefer:
+Cut the approved sheets into frames. Create transparent, consistently anchored PNGs. Prefer:
 
 - Separate idle head and body.
 - At least four walk frames.
