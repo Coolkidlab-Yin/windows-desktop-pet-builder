@@ -1,11 +1,35 @@
 ---
 name: windows-desktop-pet-builder
-description: Build, customize, debug, or package an interactive Windows desktop pet from user-owned photos. Use when Codex needs to create a transparent C#/WPF desktop companion, generate or validate consistent sprite poses, implement drag and mouse-gaze behavior, add frame-rate-independent movement and fetch-ball physics, repair eye-mask or animation artifacts, or guide a user through a complete desktop-pet project.
+description: Build, customize, debug, or package an interactive Windows desktop pet from user-owned photos. Use when an AI coding agent needs to create a transparent C#/WPF desktop companion, generate or validate consistent sprite poses, implement drag and mouse-gaze behavior, add frame-rate-independent movement and fetch-ball physics, repair eye-mask or animation artifacts, or guide a user through a complete desktop-pet project.
 ---
 
 # Windows Desktop Pet Builder
 
 Build a working Windows desktop companion from approved photos and transparent sprites. Complete the implementation and validation instead of stopping at a mockup.
+
+## 定位：提供判斷框架與引導邊界，不代替執行 Agent
+
+這是引導型 skill：給規格、判斷框架與驗收標準，實作由執行 Agent 依使用者的照片與環境補完；不綁定特定 Agent（Codex、Claude Code 皆可用）。以下繁中六節是使用契約總覽，細節以後面的英文本體與 `references/` 為準。
+
+## 開始前的輸入與執行契約
+
+角色名、來源照片資料夾（唯讀）、視覺風格、輸出資料夾、照片使用權確認——完整清單見下方 Required inputs。只問無法安全推得的輸入。
+
+## 預期產出
+
+可實跑的 WPF 桌寵專案（拖曳、看滑鼠、撿球物理）、動畫貼圖資產、測試結果，以及專案／啟動器／輸出／log 的絕對路徑——見 Workflow 第 7 步。
+
+## 完成定義與驗收
+
+`--self-test`、`--render-test`、`--fetch-test` 全過，再實際啟動視窗確認行程存活無視覺瑕疵；判準見 `references/validation.md`。沒跑驗收不算完成。
+
+## 限制、安全與隱私紅線
+
+來源照片唯讀；照片、秘密、個人路徑不入版控；不關 Smart App Control 或防毒；`.ps1` 一律 UTF-8 with BOM——完整規則見 Non-negotiable rules。
+
+## 來源與時效
+
+規格以 `references/` 三份文件為準；內容基準 2026-08 主線版（含瀏覽器生圖工作流與 ZIP 下載的 MOTW 提醒），不依賴任何 image API 或金鑰。
 
 ## Required inputs
 
