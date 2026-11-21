@@ -2,6 +2,11 @@
 
 用自己的寵物照片，讓 AI Agent 一步一步製作可拖曳、會看滑鼠、會跑跳、會撿球的 Windows 桌面小精靈。
 
+## 兩種做法
+
+1. **網頁版**：不用安裝 Claude Code 或 Codex。先照頁面上的指令，請 ChatGPT 把寵物畫成動作圖，再把圖放進[網頁版製作器](https://www.coolkidlab.com/workflows/windows-desktop-pet-builder.html)。去背和切圖都在瀏覽器裡完成，最後下載一個 zip，裡面有切好的圖和播放程式。網頁版做出來的桌寵不會撿球。播放程式的原始碼在 [desktop-pet-player](https://github.com/Coolkidlab-Yin/desktop-pet-player)。
+2. **這裡的教學**：想要包含撿球在內的完整功能，或想自己修改細節，就照這個 repository 的教學，請 Claude Code 或 Codex 從頭製作。
+
 這個 repository 提供：
 
 - 完整繁體中文教學
